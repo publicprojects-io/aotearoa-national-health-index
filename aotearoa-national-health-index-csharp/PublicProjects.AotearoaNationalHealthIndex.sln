@@ -1,0 +1,31 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PublicProjects.AotearoaNationalHealthIndex", "src\PublicProjects.AotearoaNationalHealthIndex\PublicProjects.AotearoaNationalHealthIndex.csproj", "{D4A1179A-B3EB-5C3A-ADA2-51C6CB2E279B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PublicProjects.AotearoaNationalHealthIndex.Tests", "tests\PublicProjects.AotearoaNationalHealthIndex.Tests\PublicProjects.AotearoaNationalHealthIndex.Tests.csproj", "{11D881D7-235F-5064-BBA9-912B347214E7}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D4A1179A-B3EB-5C3A-ADA2-51C6CB2E279B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D4A1179A-B3EB-5C3A-ADA2-51C6CB2E279B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D4A1179A-B3EB-5C3A-ADA2-51C6CB2E279B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D4A1179A-B3EB-5C3A-ADA2-51C6CB2E279B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{11D881D7-235F-5064-BBA9-912B347214E7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{11D881D7-235F-5064-BBA9-912B347214E7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{11D881D7-235F-5064-BBA9-912B347214E7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{11D881D7-235F-5064-BBA9-912B347214E7}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {9211BF0A-8ED6-5B8E-9180-6A5D0C60AE3C}
+	EndGlobalSection
+EndGlobal
