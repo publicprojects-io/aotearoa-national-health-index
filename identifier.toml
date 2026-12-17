@@ -1,0 +1,28 @@
+# Inputs for one national personal identifier: metadata, ownership and worked vectors.
+# Hand-written. The validators are in defs/; everything else in this directory is generated.
+slug = "aotearoa-national-health-index"
+crate = "aotearoa-national-health-index"
+owner_team = "publicprojects-io/aotearoa-national-health-index-maintainers"
+
+# Worked vectors imported from the Lily Design System: [input, "ok" or the failure reason].
+vectors = [
+]
+
+[country]
+name = "Aotearoa"
+name_en = "New Zealand"
+iso = "NZ"
+
+[identifier]
+name = "National Health Index (NHI) Number"
+name_en = "National Health Index (NHI) Number"
+reference_title = "NHI Number"
+reference_url = "https://en.wikipedia.org/wiki/NHI_Number"
+description = "Seven-character identifier (three letters, four digits) assigned to every person who uses health or disability support services in New Zealand. The legacy AAANNNC format uses a Modulus-11 check digit over the six preceding characters; an expanded AAANNAX format (issued from July 2026) uses a Modulus-23 check digit instead, to extend the identifier space."
+where_found = "Printed on prescriptions, hospital and GP correspondence, and visible in patient portals such as Manage My Health."
+format = "Seven-character identifier (three letters, four digits). The legacy AAANNNC format uses a Modulus-11 check digit over the six preceding characters; an expanded AAANNAX format (issued from July 2026) uses a Modulus-23 check digit instead, to extend the identifier space."
+
+# Status of this identifier's validator in the Lily Design System (shared/national-identifiers.ts).
+[lily]
+status = "open"
+detail = "no validator yet (tasks.md P43-T3)"

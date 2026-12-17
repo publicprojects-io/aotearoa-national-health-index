@@ -1,0 +1,294 @@
+# aotearoa-national-health-index-with-go
+
+Validate the **National Health Index (NHI) Number** of **New Zealand** — National Health Index (NHI) Number (Aotearoa) — in Go.
+
+- No runtime dependencies.
+- One function to check a value, one type to carry a checked value.
+- Every error names the rule that failed.
+- Rules and worked examples are written down in a [specification](spec/index.md).
+- The Go twin of the Rust crate [`aotearoa-national-health-index`](https://github.com/publicprojects-io/aotearoa-national-health-index/tree/main/implementations/rust): same rules, same results.
+
+## Introduction
+
+Seven-character identifier (three letters, four digits) assigned to every person who uses health or disability support services in New Zealand. The legacy AAANNNC format uses a Modulus-11 check digit over the six preceding characters; an expanded AAANNAX format (issued from July 2026) uses a Modulus-23 check digit instead, to extend the identifier space.
+
+**Where to find it:** Printed on prescriptions, hospital and GP correspondence, and visible in patient portals such as Manage My Health.
+
+| | |
+|---|---|
+| Country | New Zealand (Aotearoa), ISO 3166 code `NZ` |
+| Identifier | National Health Index (NHI) Number |
+| Native name | National Health Index (NHI) Number |
+| Check digit | yes, verified by this package |
+
+People mistype identifiers. A check digit, where the scheme has one, catches most single-digit
+mistakes and swapped neighbours; format and date rules catch much of the rest. Validating at
+the point of entry turns a silent data-quality problem into an immediate, specific message.
+
+Validation is not verification. A valid value is well formed; only the issuing authority can say
+whether it was issued, and to whom.
+
+## Installation
+
+```sh
+go get github.com/publicprojects-io/aotearoa-national-health-index/implementations/go
+```
+
+The module needs Go 1.22 or later. Import it as `aotearoa_national_health_index "github.com/publicprojects-io/aotearoa-national-health-index/implementations/go"`.
+
+## Quick start
+
+```go
+// A well-formed value passes.
+aotearoa_national_health_index.Validate("ZZZ0016") // nil
+aotearoa_national_health_index.IsValid("ZZZ0016") // true
+
+// A malformed value fails with the rule it broke.
+errors.Is(aotearoa_national_health_index.Validate("§ZZ0016"), aotearoa_national_health_index.Characters) // true
+```
+
+## Tutorial
+
+### 1. Validate what the user typed
+
+```go
+package main
+
+import (
+	"fmt"
+
+	aotearoa_national_health_index "github.com/publicprojects-io/aotearoa-national-health-index/implementations/go"
+)
+
+func main() {
+	typed := "ZZZ0016"
+	if err := aotearoa_national_health_index.Validate(typed); err == nil {
+		// Accept the value.
+		fmt.Println("accepted")
+	}
+	// Output:
+	// accepted
+}
+```
+
+### 2. Tell the user what is wrong
+
+```go
+package main
+
+import (
+	"errors"
+	"fmt"
+
+	aotearoa_national_health_index "github.com/publicprojects-io/aotearoa-national-health-index/implementations/go"
+)
+
+func main() {
+	message := func(err error) string {
+		switch {
+		case errors.Is(err, aotearoa_national_health_index.Characters):
+			return "This number contains characters that are not allowed."
+		case errors.Is(err, aotearoa_national_health_index.Length):
+			return "This number has the wrong number of characters."
+		case errors.Is(err, aotearoa_national_health_index.Checksum):
+			return "This number looks mistyped: its check digit does not match."
+		case errors.Is(err, aotearoa_national_health_index.Date):
+			return "The date of birth in this number is not a real date."
+		case errors.Is(err, aotearoa_national_health_index.Structure):
+			return "This number does not follow the issuing rules."
+		}
+		return "This number is not valid."
+	}
+
+	fmt.Println(message(aotearoa_national_health_index.Validate("§ZZ0016")))
+	// Output:
+	// This number contains characters that are not allowed.
+}
+```
+
+### 3. Keep the validated value
+
+```go
+package main
+
+import (
+	"fmt"
+
+	aotearoa_national_health_index "github.com/publicprojects-io/aotearoa-national-health-index/implementations/go"
+)
+
+func main() {
+	id, err := aotearoa_national_health_index.Parse("ZZZ0016")
+	if err != nil {
+		panic(err)
+	}
+	fmt.Println(id)
+	fmt.Printf("stored %d characters\n", len(id.String()))
+	// Output:
+	// ZZZ0016
+	// stored 7 characters
+}
+```
+
+### 4. Normalize before storing
+
+```go
+package main
+
+import (
+	"fmt"
+
+	aotearoa_national_health_index "github.com/publicprojects-io/aotearoa-national-health-index/implementations/go"
+)
+
+func main() {
+	fmt.Println(aotearoa_national_health_index.Compact("ZZZ0016"))
+	// Output:
+	// ZZZ0016
+}
+```
+
+### 5. Check many values at once
+
+```go
+package main
+
+import (
+	"fmt"
+
+	aotearoa_national_health_index "github.com/publicprojects-io/aotearoa-national-health-index/implementations/go"
+)
+
+func main() {
+	inputs := []string{"ZZZ0016", "§ZZ0016", ""}
+	var accepted []string
+	problems := 0
+	for _, value := range inputs {
+		if aotearoa_national_health_index.IsValid(value) {
+			accepted = append(accepted, value)
+		} else {
+			problems++
+		}
+	}
+	fmt.Println(len(accepted), problems)
+	// Output:
+	// 1 2
+}
+```
+
+### 6. Catch an invalid value
+
+```go
+package main
+
+import (
+	"errors"
+	"fmt"
+
+	aotearoa_national_health_index "github.com/publicprojects-io/aotearoa-national-health-index/implementations/go"
+)
+
+func main() {
+	_, err := aotearoa_national_health_index.Parse("§ZZ0016")
+	var kind aotearoa_national_health_index.ErrorKind
+	fmt.Println(errors.As(err, &kind), kind == aotearoa_national_health_index.Characters)
+	fmt.Println(err)
+	// Output:
+	// true true
+	// characters that cannot appear in this identifier
+}
+```
+
+## Examples
+
+Every row below is a test in this package.
+
+| Input | Result |
+|---|---|
+| `ZZZ0016` | `nil` |
+| `ZZZ0024` | `nil` |
+| `ABC1235` | `nil` |
+| `ZZZ0017` | `aotearoa_national_health_index.Checksum` |
+| `ZZI0016` | `aotearoa_national_health_index.Structure` |
+| `zzz0016` | `aotearoa_national_health_index.Characters` |
+| `ABC12DV` | `nil` |
+| `ABC12D1` | `aotearoa_national_health_index.Structure` |
+| `ABC12OV` | `aotearoa_national_health_index.Structure` |
+| `ZZZ001` | `aotearoa_national_health_index.Length` |
+| `§ZZ0016` | `aotearoa_national_health_index.Characters` |
+
+## Format
+
+Seven-character identifier (three letters, four digits). The legacy AAANNNC format uses a Modulus-11 check digit over the six preceding characters; an expanded AAANNAX format (issued from July 2026) uses a Modulus-23 check digit instead, to extend the identifier space.
+
+## Validation rules
+
+Seven upper-case characters. Letters omit I and O and count A=1 to Z=24. The original format AAANNNC ends in a check digit: the first six values times 7 6 5 4 3 2, summed, modulo 11; a remainder of 0 cannot make a check digit and is never issued; otherwise the check is 11 minus the remainder, with 10 written as 0. The format issued from July 2026, AAANNAX, ends in a check letter from a Modulus-23 sum; the mapping from that sum to the letter is not confirmed against the HISO 10046 standard, so for that format only the shape is checked.
+
+The rules run in order, and the first one broken is reported:
+
+| Kind | Meaning for this identifier | Example input |
+|---|---|---|
+| `Characters` | a character outside the identifier's alphabet, such as a letter where only digits belong, a lower-case letter, or a symbol | `zzz0016` |
+| `Length` | too few or too many characters once separators are removed | `ZZZ001` |
+| `Structure` | a rule of the scheme is broken, such as an unassigned prefix, a reserved block, a region code that does not exist, or a serial that is never issued | `ZZI0016` |
+| `Checksum` | the check digit or check letter does not match the rest of the number, which usually means a typing mistake | `ZZZ0017` |
+
+Nothing is repaired: a value is never trimmed, padded, re-cased or guessed. A value that breaks a
+rule is reported, so the person who typed it can correct it.
+
+## API
+
+| Item | Purpose |
+|---|---|
+| `Validate(value string) error` | Check a value; on failure, return the `ErrorKind` of the rule it broke. |
+| `IsValid(value string) bool` | Check a value when only yes or no matters. |
+| `Compact(value string) string` | The normalized form that is validated and stored. |
+| `AotearoaNationalHealthIndex` | A validated value: `Parse` (returns an error), `String`, `MarshalText`, `UnmarshalText`; comparable with `==`. |
+| `ErrorKind` | `Characters`, `Length`, `Checksum`, `Date`, `Structure`; implements `error`, so `errors.Is` and `errors.As` work. |
+
+Every exported function is total over strings: none panics. Full documentation is in the Go doc comments (`go doc`).
+
+## Design
+
+- **Specification first.** [spec/index.md](spec/index.md) is the contract. A change to a rule
+  changes the spec, the code, the Go doc comments and the tests together.
+- **Report, never repair.** Invalid input is reported, not corrected.
+- **Total.** Validation returns for every string, including empty strings and any Unicode. A
+  test feeds it multi-byte characters at every position.
+- **Standalone.** No runtime dependencies, and no code shared with the other identifier
+  packages in its family: it carries its own copy of every helper it uses.
+- **Strict.** `go vet` clean; byte-level ASCII tests, as the Rust crate's.
+- **Same as Rust.** Results match the Rust crate `aotearoa-national-health-index` for every input.
+
+## Privacy and security
+
+A national identifier is personal data, and in many countries a sensitive one. Validate it where
+it is entered; store it only where it is needed; keep it out of logs, URLs, analytics and error
+messages. This package never logs, stores or transmits anything, and its errors carry no part
+of the input.
+
+## Limitations
+
+- A valid value is well formed, not necessarily issued, current or belonging to the person who
+  presents it. Only the issuing authority can confirm that.
+- Only published rules are applied. The check digit is verified.
+- Rules follow the scheme as documented in the references below; issuing practice can change.
+
+## Development
+
+```sh
+go test ./...   # unit tests, worked examples and the README examples
+go vet ./...
+```
+
+## References
+
+- [NHI Number](https://en.wikipedia.org/wiki/NHI_Number)
+- [Specification](spec/index.md)
+- Lily Design System `aotearoa-national-health-index-input` and `aotearoa-national-health-index-view` components, whose documented format
+  and validator this package follows.
+
+## License
+
+MIT, Apache-2.0, BSD-3-Clause, GPL-2.0-only, GPL-3.0-only, OGL-UK-3.0, CC-BY-SA-4.0; see [LICENSE.md](LICENSE.md).

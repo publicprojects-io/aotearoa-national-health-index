@@ -29,9 +29,9 @@ issued or belongs to a particular person.
 
 ## Specification
 
-- [Language-neutral specification](../specifications/aotearoa-national-health-index-with-specifications/spec/index.md)
-- [Algorithm (pseudocode)](../specifications/aotearoa-national-health-index-with-specifications/spec/algorithm.md)
-- [Test vectors (JSON)](../specifications/aotearoa-national-health-index-with-specifications/test-vectors.json)
+- [Language-neutral specification](specifications/spec/index.md)
+- [Algorithm (pseudocode)](specifications/spec/algorithm.md)
+- [Test vectors (JSON)](specifications/test-vectors.json)
 - [NHI Number](https://en.wikipedia.org/wiki/NHI_Number)
 
 ## Implementations
@@ -41,21 +41,30 @@ crate on every input:
 
 | Language | Package | Documentation | Package spec |
 |---|---|---|---|
-| C | [`aotearoa-national-health-index-c`](aotearoa-national-health-index-c/) | [README](aotearoa-national-health-index-c/README.md) | [spec](aotearoa-national-health-index-c/spec/index.md) |
-| C++ | [`aotearoa-national-health-index-cpp`](aotearoa-national-health-index-cpp/) | [README](aotearoa-national-health-index-cpp/README.md) | [spec](aotearoa-national-health-index-cpp/spec/index.md) |
-| C# | [`aotearoa-national-health-index-csharp`](aotearoa-national-health-index-csharp/) | [README](aotearoa-national-health-index-csharp/README.md) | [spec](aotearoa-national-health-index-csharp/spec/index.md) |
-| Elixir | [`aotearoa-national-health-index-elixir`](aotearoa-national-health-index-elixir/) | [README](aotearoa-national-health-index-elixir/README.md) | [spec](aotearoa-national-health-index-elixir/spec/index.md) |
-| Go | [`aotearoa-national-health-index-go`](aotearoa-national-health-index-go/) | [README](aotearoa-national-health-index-go/README.md) | [spec](aotearoa-national-health-index-go/spec/index.md) |
-| Java | [`aotearoa-national-health-index-java`](aotearoa-national-health-index-java/) | [README](aotearoa-national-health-index-java/README.md) | [spec](aotearoa-national-health-index-java/spec/index.md) |
-| JavaScript | [`aotearoa-national-health-index-javascript`](aotearoa-national-health-index-javascript/) | [README](aotearoa-national-health-index-javascript/README.md) | [spec](aotearoa-national-health-index-javascript/spec/index.md) |
-| Kotlin | [`aotearoa-national-health-index-kotlin`](aotearoa-national-health-index-kotlin/) | [README](aotearoa-national-health-index-kotlin/README.md) | [spec](aotearoa-national-health-index-kotlin/spec/index.md) |
-| PHP | [`aotearoa-national-health-index-php`](aotearoa-national-health-index-php/) | [README](aotearoa-national-health-index-php/README.md) | [spec](aotearoa-national-health-index-php/spec/index.md) |
-| Python | [`aotearoa-national-health-index-python`](aotearoa-national-health-index-python/) | [README](aotearoa-national-health-index-python/README.md) | [spec](aotearoa-national-health-index-python/spec/index.md) |
-| Ruby | [`aotearoa-national-health-index-ruby`](aotearoa-national-health-index-ruby/) | [README](aotearoa-national-health-index-ruby/README.md) | [spec](aotearoa-national-health-index-ruby/spec/index.md) |
-| Rust | [`aotearoa-national-health-index-rust`](aotearoa-national-health-index-rust/) | [README](aotearoa-national-health-index-rust/README.md) | [spec](aotearoa-national-health-index-rust/spec/index.md) |
-| Swift | [`aotearoa-national-health-index-swift`](aotearoa-national-health-index-swift/) | [README](aotearoa-national-health-index-swift/README.md) | [spec](aotearoa-national-health-index-swift/spec/index.md) |
-| TypeScript | [`aotearoa-national-health-index-typescript`](aotearoa-national-health-index-typescript/) | [README](aotearoa-national-health-index-typescript/README.md) | [spec](aotearoa-national-health-index-typescript/spec/index.md) |
-| Zig | [`aotearoa-national-health-index-zig`](aotearoa-national-health-index-zig/) | [README](aotearoa-national-health-index-zig/README.md) | [spec](aotearoa-national-health-index-zig/spec/index.md) |
+| C | [`implementations/c/`](implementations/c/) | [README](implementations/c/README.md) | [spec](implementations/c/spec/index.md) |
+| C++ | [`implementations/cpp/`](implementations/cpp/) | [README](implementations/cpp/README.md) | [spec](implementations/cpp/spec/index.md) |
+| C# | [`implementations/csharp/`](implementations/csharp/) | [README](implementations/csharp/README.md) | [spec](implementations/csharp/spec/index.md) |
+| Elixir | [`implementations/elixir/`](implementations/elixir/) | [README](implementations/elixir/README.md) | [spec](implementations/elixir/spec/index.md) |
+| Go | [`implementations/go/`](implementations/go/) | [README](implementations/go/README.md) | [spec](implementations/go/spec/index.md) |
+| Java | [`implementations/java/`](implementations/java/) | [README](implementations/java/README.md) | [spec](implementations/java/spec/index.md) |
+| JavaScript | [`implementations/javascript/`](implementations/javascript/) | [README](implementations/javascript/README.md) | [spec](implementations/javascript/spec/index.md) |
+| Kotlin | [`implementations/kotlin/`](implementations/kotlin/) | [README](implementations/kotlin/README.md) | [spec](implementations/kotlin/spec/index.md) |
+| PHP | [`implementations/php/`](implementations/php/) | [README](implementations/php/README.md) | [spec](implementations/php/spec/index.md) |
+| Python | [`implementations/python/`](implementations/python/) | [README](implementations/python/README.md) | [spec](implementations/python/spec/index.md) |
+| Ruby | [`implementations/ruby/`](implementations/ruby/) | [README](implementations/ruby/README.md) | [spec](implementations/ruby/spec/index.md) |
+| Rust | [`implementations/rust/`](implementations/rust/) | [README](implementations/rust/README.md) | [spec](implementations/rust/spec/index.md) |
+| Swift | [`implementations/swift/`](implementations/swift/) | [README](implementations/swift/README.md) | [spec](implementations/swift/spec/index.md) |
+| TypeScript | [`implementations/typescript/`](implementations/typescript/) | [README](implementations/typescript/README.md) | [spec](implementations/typescript/spec/index.md) |
+| Zig | [`implementations/zig/`](implementations/zig/) | [README](implementations/zig/README.md) | [spec](implementations/zig/spec/index.md) |
+
+## Repository and ownership
+
+This is the repository [`publicprojects-io/aotearoa-national-health-index`](https://github.com/publicprojects-io/aotearoa-national-health-index),
+administered by the `publicprojects-io/aotearoa-national-health-index-maintainers` team. Its hand-written inputs are `identifier.toml` (names,
+description, references and worked vectors) and `defs/` (the validator in each language and the
+specification's algorithm fragment); everything else is generated from them by the shared
+generator in [`publicprojects-io/identifiers`](https://github.com/publicprojects-io/identifiers).
+Change the inputs, regenerate, and every package and the specification change together.
 
 ## Privacy and security
 
@@ -65,4 +74,4 @@ store, or transmit input, and their errors carry no part of the rejected value.
 
 ## License
 
-MIT, Apache-2.0, BSD-3-Clause, GPL-2.0-only, GPL-3.0-only, OGL-UK-3.0, CC-BY-SA-4.0; see [LICENSE.md](../LICENSE.md).
+MIT, Apache-2.0, BSD-3-Clause, GPL-2.0-only, GPL-3.0-only, OGL-UK-3.0, CC-BY-SA-4.0; see [LICENSE.md](LICENSE.md).

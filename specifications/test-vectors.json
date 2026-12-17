@@ -1,0 +1,87 @@
+{
+  "identifier": "aotearoa-national-health-index",
+  "crate": "aotearoa-national-health-index",
+  "version": "0.1.0",
+  "kinds": {
+    "Characters": "characters that cannot appear in this identifier",
+    "Length": "the wrong number of characters",
+    "Checksum": "the check digit or check letter does not match",
+    "Date": "an embedded date that is not a real calendar date",
+    "Structure": "a structural rule of the scheme is broken"
+  },
+  "vectors": [
+    {
+      "id": "TV-1",
+      "input": "ZZZ0016",
+      "expected": "Ok",
+      "compact": "ZZZ0016"
+    },
+    {
+      "id": "TV-2",
+      "input": "ZZZ0024",
+      "expected": "Ok",
+      "compact": "ZZZ0024"
+    },
+    {
+      "id": "TV-3",
+      "input": "ABC1235",
+      "expected": "Ok",
+      "compact": "ABC1235"
+    },
+    {
+      "id": "TV-4",
+      "input": "ZZZ0017",
+      "expected": "Checksum",
+      "compact": "ZZZ0017"
+    },
+    {
+      "id": "TV-5",
+      "input": "ZZI0016",
+      "expected": "Structure",
+      "compact": "ZZI0016"
+    },
+    {
+      "id": "TV-6",
+      "input": "zzz0016",
+      "expected": "Characters",
+      "compact": "zzz0016"
+    },
+    {
+      "id": "TV-7",
+      "input": "ABC12DV",
+      "expected": "Ok",
+      "compact": "ABC12DV"
+    },
+    {
+      "id": "TV-8",
+      "input": "ABC12D1",
+      "expected": "Structure",
+      "compact": "ABC12D1"
+    },
+    {
+      "id": "TV-9",
+      "input": "ABC12OV",
+      "expected": "Structure",
+      "compact": "ABC12OV"
+    },
+    {
+      "id": "TV-10",
+      "input": "ZZZ001",
+      "expected": "Length",
+      "compact": "ZZZ001"
+    },
+    {
+      "id": "TV-11",
+      "input": "§ZZ0016",
+      "expected": "Characters",
+      "compact": "§ZZ0016"
+    }
+  ],
+  "compact_vectors": [
+    {
+      "id": "CV-1",
+      "input": "ZZZ0016",
+      "compact": "ZZZ0016"
+    }
+  ]
+}
