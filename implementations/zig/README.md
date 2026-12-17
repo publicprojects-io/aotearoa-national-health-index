@@ -33,7 +33,7 @@ whether it was issued, and to whom.
 Add the package to your `build.zig.zon` under the name `aotearoa_national_health_index`:
 
 ```sh
-zig fetch --save=aotearoa_national_health_index https://github.com/publicprojects-io/aotearoa-national-health-index/releases/download/implementations/zig/v0.1.0/aotearoa-national-health-index-with-zig-0.1.0.tar.gz
+zig fetch --save=aotearoa_national_health_index https://github.com/publicprojects-io/aotearoa-national-health-index/releases/download/implementations/zig/v0.1.1/aotearoa-national-health-index-with-zig-0.1.1.tar.gz
 ```
 
 Then import its module in `build.zig`:

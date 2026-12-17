@@ -1,7 +1,7 @@
 ---
 title: "Algorithm: National Health Index (NHI) Number (New Zealand)"
 identifier: aotearoa-national-health-index
-version: 0.1.0
+version: 0.1.1
 status: accepted
 ---
 
@@ -165,5 +165,5 @@ function weighted_sum(digits, weights):
 
 ## Source
 
-The reference implementation is section `aotearoa-national-health-index` of `generator/defs/aotearoa-national-health-index/defs/rust.rs` in the Rust
+The reference implementation is section `aotearoa-national-health-index` of `aotearoa-national-health-index/defs/rust.rs` in the Rust
 generator, emitted as the crate [`aotearoa-national-health-index`](https://github.com/publicprojects-io/aotearoa-national-health-index/tree/main/implementations/rust).

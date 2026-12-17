@@ -15,7 +15,7 @@
     <RootNamespace>PublicProjects</RootNamespace>
 
     <PackageId>PublicProjects.AotearoaNationalHealthIndex</PackageId>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <Authors>Joel Parker Henderson</Authors>
     <Description>Validate the National Health Index (NHI) Number of New Zealand: format, embedded date and check digit where published.</Description>
     <PackageTags>national-identifier;identity;validation;checksum;nz</PackageTags>

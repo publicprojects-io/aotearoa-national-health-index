@@ -37,7 +37,7 @@ project, or let CMake fetch it and link the target `publicprojects::aotearoa_nat
 include(FetchContent)
 FetchContent_Declare(aotearoa_national_health_index
   GIT_REPOSITORY https://github.com/publicprojects-io/aotearoa-national-health-index.git
-  GIT_TAG implementations/cpp/v0.1.0
+  GIT_TAG implementations/cpp/v0.1.1
   SOURCE_SUBDIR implementations/cpp)
 FetchContent_MakeAvailable(aotearoa_national_health_index)
 target_link_libraries(your_target PRIVATE publicprojects::aotearoa_national_health_index)

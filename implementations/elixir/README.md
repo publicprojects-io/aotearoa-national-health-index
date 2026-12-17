@@ -35,7 +35,7 @@ Add the package to the dependencies in `mix.exs`:
 ```elixir
 def deps do
   [
-    {:aotearoa_national_health_index, "~> 0.1.0"}
+    {:aotearoa_national_health_index, "~> 0.1.1"}
   ]
 end
 ```

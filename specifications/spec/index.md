@@ -1,7 +1,7 @@
 ---
 title: "Specification: National Health Index (NHI) Number (New Zealand)"
 identifier: aotearoa-national-health-index
-version: 0.1.0
+version: 0.1.1
 status: accepted
 ---
 
@@ -12,7 +12,7 @@ status: accepted
 | Identifier | National Health Index (NHI) Number |
 | Country | New Zealand (Aotearoa), ISO 3166 code `NZ` |
 | Slug | `aotearoa-national-health-index` |
-| Version | 0.1.0 |
+| Version | 0.1.1 |
 | Status | accepted |
 | Reference implementation | [`aotearoa-national-health-index`](https://github.com/publicprojects-io/aotearoa-national-health-index/tree/main/implementations/rust) (Rust) |
 

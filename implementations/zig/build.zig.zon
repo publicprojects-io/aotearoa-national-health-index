@@ -1,6 +1,6 @@
 .{
     .name = .aotearoa_national_health_index,
-    .version = "0.1.0",
+    .version = "0.1.1",
     .fingerprint = 0x1264f19045e76cbd, // Changing this has security and trust implications.
     .minimum_zig_version = "0.17.1",
     .dependencies = .{},

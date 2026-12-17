@@ -1,7 +1,7 @@
 ---
 title: "Identifier: National Health Index (NHI) Number (New Zealand)"
 identifier: aotearoa-national-health-index
-version: 0.1.0
+version: 0.1.1
 status: accepted
 ---
 

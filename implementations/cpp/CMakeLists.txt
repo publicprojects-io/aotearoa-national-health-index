@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.16)
 
 project(aotearoa_national_health_index
-  VERSION 0.1.0
+  VERSION 0.1.1
   DESCRIPTION "Validate the National Health Index (NHI) Number of New Zealand"
   HOMEPAGE_URL "https://github.com/publicprojects-io/aotearoa-national-health-index/tree/main/implementations/cpp"
   LANGUAGES CXX)
